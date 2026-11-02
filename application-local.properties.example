@@ -1,0 +1,6 @@
+# Copy to application-local.properties (gitignored) or set the same values as env vars.
+# Spring Boot picks up ./application-local.properties from the project root automatically.
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/operion_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
