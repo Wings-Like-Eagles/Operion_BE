@@ -1,13 +1,12 @@
-package com.example.operion;
+package com.example.operion.identity.infrastructure;
 
-import com.example.operion.entity.User;
-import com.example.operion.repository.UserRepository;
+import com.example.operion.identity.domain.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -20,6 +19,9 @@ class UserDatabaseInsertTest {
 	@Autowired
 	private UserRepository userRepository;
 
+	@Autowired
+	private PasswordEncoder passwords;
+
 	@Test
 	@Transactional
 	void insertsUserIntoPostgres() {
@@ -28,8 +30,7 @@ class UserDatabaseInsertTest {
 				"Test",
 				"User",
 				"insert-test-" + unique + "@example.com",
-				"hashed-password",
-				LocalDateTime.now()
+				passwords.encode(UUID.randomUUID().toString())
 		);
 
 		User saved = userRepository.save(user);

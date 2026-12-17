@@ -11,7 +11,7 @@
 
 Environment variables override properties (good for CI and run configs):
 
-- `SPRING_DATASOURCE_URL` — default `jdbc:postgresql://localhost:5432/operion_db`
+- `SPRING_DATASOURCE_URL` — default `jdbc:postgresql://localhost:5432/operion_local_db`
 - `SPRING_DATASOURCE_USERNAME` — default `postgres`
 - `SPRING_DATASOURCE_PASSWORD` — default `postgres` (matches Docker below)
 
@@ -25,7 +25,7 @@ After `docker compose up -d`:
 |-------|--------|
 | Host | `localhost` |
 | Port | `5432` |
-| Database | `operion_db` |
+| Database | `operion_local_db` (matches IntelliJ data source) |
 | User | `postgres` |
 | Password | `postgres` (see `docker-compose.yml`) |
 | Schema | `operion` |

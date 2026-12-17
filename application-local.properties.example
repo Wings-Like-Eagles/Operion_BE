@@ -3,4 +3,4 @@
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/operion_db
 spring.datasource.username=postgres
-spring.datasource.password=YOUR_POSTGRES_PASSWORD
+spring.datasource.password=REPLACE_WITH_YOUR_LOCAL_PASSWORD

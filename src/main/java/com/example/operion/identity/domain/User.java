@@ -1,5 +1,6 @@
-package com.example.operion.entity;
+package com.example.operion.identity.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -20,8 +21,9 @@ public class User {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(nullable = false)
-    private String password;
+    @JsonIgnore
+    @Column(name = "password", nullable = false)
+    private String passwordHash;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -33,14 +35,12 @@ public class User {
             String firstName,
             String lastName,
             String email,
-            String password,
-            LocalDateTime createdAt
+            String passwordHash
     ) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.password = password;
-        this.createdAt = createdAt;
+        this.passwordHash = passwordHash;
     }
 
     @PrePersist
@@ -82,12 +82,8 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
     public LocalDateTime getCreatedAt() {
